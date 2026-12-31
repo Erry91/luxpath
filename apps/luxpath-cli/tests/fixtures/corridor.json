@@ -1,0 +1,126 @@
+{
+  "assumptions": [
+    "direct light only: no reflections from walls, floor or ceiling",
+    "luminaires are points",
+    "walls block the light (4 straight pieces); furniture, doors and other obstacles do not",
+    "maintenance factor 0.8",
+    "grids every 0.25 m; 5 points across each route's full width; open areas less a 0.5 m border, other areas over their whole outline",
+    "`corridor`: 120 lm in emergency mode (rated 300 lm)",
+    "`bulkhead`: 100 lm in emergency mode (rated 250 lm)"
+  ],
+  "disclaimer": "This is a calculation, not a certificate: a competent designer remains responsible for the design.",
+  "edition": "EN 1838:2024",
+  "findings": [
+    {
+      "clause": "5.1",
+      "element": "R1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.escape-route-full-width",
+      "title": "minimum illuminance over the route's full width",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "5.1",
+      "element": "R1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.escape-route-uniformity",
+      "title": "uniformity along the route (max/min)",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "4.2",
+      "element": "E1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.points-of-emphasis",
+      "title": "illuminance at the point of emphasis",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "4.2",
+      "element": "D1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.points-of-emphasis",
+      "title": "illuminance at the point of emphasis",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "4.2",
+      "element": "F1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.points-of-emphasis",
+      "title": "illuminance at the point of emphasis",
+      "verdict": "cannot verify"
+    }
+  ],
+  "format": 1,
+  "mode": "emergency",
+  "results": [
+    {
+      "horizontal": {
+        "max_lx": 2.87,
+        "max_to_min": 4.8,
+        "mean_lx": 2.15,
+        "min_lx": 0.6,
+        "points": 525,
+        "status": "computed"
+      },
+      "id": "R1",
+      "kind": "route",
+      "name": "Corridor to exit A"
+    },
+    {
+      "horizontal": {
+        "max_lx": 1.65,
+        "max_to_min": 1.0,
+        "mean_lx": 1.65,
+        "min_lx": 1.65,
+        "points": 1,
+        "status": "computed"
+      },
+      "id": "E1",
+      "kind": "point",
+      "name": "Exit A",
+      "subtype": "exit"
+    },
+    {
+      "horizontal": {
+        "max_lx": 2.73,
+        "max_to_min": 1.0,
+        "mean_lx": 2.73,
+        "min_lx": 2.73,
+        "points": 1,
+        "status": "computed"
+      },
+      "id": "D1",
+      "kind": "point",
+      "name": "Corner",
+      "subtype": "direction-change"
+    },
+    {
+      "horizontal": {
+        "max_lx": 1.91,
+        "max_to_min": 1.0,
+        "mean_lx": 1.91,
+        "min_lx": 1.91,
+        "points": 1,
+        "status": "computed"
+      },
+      "id": "F1",
+      "kind": "point",
+      "name": "Fire extinguisher",
+      "subtype": "fire-fighting",
+      "vertical": {
+        "max_lx": 1.21,
+        "max_to_min": 1.0,
+        "mean_lx": 1.21,
+        "min_lx": 1.21,
+        "points": 1,
+        "status": "computed"
+      }
+    }
+  ],
+  "scene": "Example: L-shaped corridor",
+  "verdict": "cannot verify",
+  "verdict_reason": "no EN 1838:2024 requirement is checked yet: 5 findings cannot be verified (milestone M4, gap 4); the values above are calculations only",
+  "warnings": []
+}
