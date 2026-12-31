@@ -256,6 +256,8 @@ version = "0.0.1"
 dependencies = [
  "luxpath-rules",
  "luxpath-scene",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

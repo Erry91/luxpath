@@ -25,6 +25,7 @@ GUI-only. luxpath aims to be:
 
 ```sh
 cargo run -p luxpath-cli -- check examples/corridor.toml    # emergency lighting of an example scene
+cargo run -p luxpath-cli -- check examples/corridor.toml --json  # same evaluation as JSON
 cargo run -p luxpath-cli -- point 2.5 3      # direct illuminance 3 m away from a source mounted at 2.5 m
 cargo run -p luxpath-cli -- photometry crates/photometry/tests/fixtures/downlight.ldt   # read an IES or LDT file
 cargo xtask ci                               # every quality gate
@@ -41,6 +42,7 @@ cargo xtask parity                           # feature progress by milestone
 | [docs/status.md](docs/status.md) | Where work stands right now, blockers, open questions |
 | [docs/architecture.md](docs/architecture.md) | Crates, layers, data flow, design decisions |
 | [docs/scene-format.md](docs/scene-format.md) | The scene file format that `luxpath check` reads |
+| [docs/json-report.md](docs/json-report.md) | JSON fields and exit codes for `luxpath check --json` |
 | [docs/standards-parity.md](docs/standards-parity.md) | EN 1838:2024 requirements and their implementation status |
 | [docs/research.md](docs/research.md) | Market and standards research behind the project |
 | [parity/features.toml](parity/features.toml) | Machine-readable feature checklist (`cargo xtask parity`) |

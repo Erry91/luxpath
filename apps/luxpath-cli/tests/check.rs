@@ -55,6 +55,36 @@ fn every_example_is_calculated_and_cannot_be_verified_until_m4() {
 }
 
 #[test]
+fn json_reports_match_the_examples() {
+    for scene in ["corridor", "open-office", "plant-room"] {
+        let path = examples().join(format!("{scene}.toml"));
+        let (code, out, err) = luxpath(&["check", path.to_str().unwrap(), "--json"]);
+        assert_eq!(code, 3, "{scene}: {err}");
+        assert!(err.is_empty(), "{scene}: {err}");
+        let report: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(report["format"], 1);
+        let expected = std::fs::read_to_string(format!("tests/fixtures/{scene}.json")).unwrap();
+        assert_eq!(out, expected.replace("\r\n", "\n"), "{scene}");
+    }
+}
+
+#[test]
+fn json_needs_one_scene_and_one_flag() {
+    let path = examples().join("corridor.toml");
+    let scene = path.to_str().unwrap();
+    for args in [
+        &["check", "--json"][..],
+        &["check", scene, "--json", "--json"],
+        &["check", scene, "--json", scene],
+        &["check", scene, "--jsno"],
+    ] {
+        let (code, out, err) = luxpath(args);
+        assert_eq!(code, 2, "{args:?}");
+        assert!(out.is_empty() && !err.is_empty(), "{args:?}");
+    }
+}
+
+#[test]
 fn a_luminaire_without_emergency_output_is_reported_not_guessed() {
     let scene = std::fs::read_to_string(examples().join("open-office.toml")).unwrap();
     // Drop the line whatever the checkout's line ends (Windows checks text out with CRLF).
@@ -66,6 +96,22 @@ fn a_luminaire_without_emergency_output_is_reported_not_guessed() {
     assert_eq!(code, 3);
     assert!(out.contains("CANNOT VERIFY: photometry `bulkhead` declares no emergency output"), "{out}");
     assert!(!out.contains(" lx,"), "no numbers when the flux is unknown:\n{out}");
+    let (code, out, err) = luxpath(&["check", "--json", dir.join("scene.toml").to_str().unwrap()]);
+    assert_eq!(code, 3, "{err}");
+    let report: serde_json::Value = serde_json::from_str(&out).unwrap();
+    let unknown = serde_json::json!({
+        "reason": "photometry `bulkhead` declares no emergency output",
+        "status": "cannot verify",
+    });
+    let results = report["results"].as_array().unwrap();
+    assert_eq!(results.len(), 4);
+    for element in results {
+        assert_eq!(element["horizontal"], unknown);
+        if let Some(vertical) = element.get("vertical") {
+            assert_eq!(*vertical, unknown);
+        }
+    }
+    assert_eq!(report["verdict"], "cannot verify");
     std::fs::remove_dir_all(&dir).ok();
 }
 
@@ -78,6 +124,10 @@ fn broken_inputs_exit_with_2_and_say_where() {
     // The error points at the line of `width_m` in the example, wherever it is.
     let line = scene.lines().position(|l| l.starts_with("width_m = 2.0")).unwrap() + 1;
     assert!(err.contains(&format!("scene.toml: line {line}, column 11")), "{err}");
+    let (code, out, json_err) = luxpath(&["check", dir.join("scene.toml").to_str().unwrap(), "--json"]);
+    assert_eq!(code, 2);
+    assert!(out.is_empty());
+    assert_eq!(json_err, err);
 
     std::fs::write(dir.join("scene.toml"), scene.replace("photometry/bulkhead.ldt", "photometry/missing.ldt")).unwrap();
     let (code, _, err) = luxpath(&["check", dir.join("scene.toml").to_str().unwrap()]);

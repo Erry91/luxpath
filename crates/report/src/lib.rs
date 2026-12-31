@@ -1,7 +1,7 @@
 //! Reports: what a designer hands over.
 //!
-//! Now (M3): [`text`], a plain-text summary for the terminal. Planned (M5): JSON for tools and CI,
-//! and an SVG plan (false-colour illuminance, escape routes, luminaires, failing points marked).
+//! [`text`] summarises the evaluation for the terminal and [`json()`] reports it to tools and CI.
+//! Planned (M5): an SVG plan with illuminance, escape routes, luminaires and failing points.
 //! Every report states the calculation's assumptions and that it is a calculation, not a
 //! certificate (`AGENTS.md` §2).
 //!
@@ -9,6 +9,9 @@
 
 use luxpath_rules::{ElementKind, Evaluation, Outcome, Verdict, en1838};
 use luxpath_scene::{AreaKind, Scene};
+
+mod json;
+pub use json::json;
 
 const DISCLAIMER: &str =
     "This is a calculation, not a certificate: a competent designer remains responsible for the design.";

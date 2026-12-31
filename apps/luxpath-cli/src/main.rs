@@ -19,8 +19,9 @@ luxpath — open emergency-lighting calculations
 USAGE:
     luxpath point <mounting height m> <horizontal offset m> [flux lm]
         Direct illuminance on the floor from an isotropic 1000 cd/klm source (demonstration).
-    luxpath check <scene.toml>
+    luxpath check <scene.toml> [--json]
         Emergency lighting of a scene: illuminance on every escape route, area and point.
+        Use --json for a machine-readable report (format 1).
         Exit codes: 0 pass, 1 fail, 2 input error, 3 cannot verify.
     luxpath photometry <file.ies|file.ldt>
         What a photometric file says, as luxpath reads it: flux, symmetry, peak, light output ratio.
@@ -119,7 +120,17 @@ fn read_limited(path: &std::path::Path, limit: usize) -> Result<Vec<u8>, String>
 }
 
 fn check(args: &[String]) -> Result<(String, u8), String> {
-    let path = std::path::Path::new(args.first().ok_or("missing the scene file path")?);
+    let mut json = false;
+    let mut scene_path = None;
+    for arg in args {
+        match arg.as_str() {
+            "--json" if !json => json = true,
+            flag if flag.starts_with("--") => return Err(format!("unexpected option `{flag}` for check")),
+            path if scene_path.is_none() => scene_path = Some(std::path::Path::new(path)),
+            _ => return Err("expected one scene file path".into()),
+        }
+    }
+    let path = scene_path.ok_or("missing the scene file path")?;
     let bytes = read_limited(path, luxpath_scene::MAX_SCENE_BYTES)?;
     let text = String::from_utf8(bytes).map_err(|_| format!("{}: not UTF-8 text", path.display()))?;
     let scene = luxpath_scene::Scene::parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -136,7 +147,9 @@ fn check(args: &[String]) -> Result<(String, u8), String> {
         luxpath_rules::Verdict::Fail => 1,
         luxpath_rules::Verdict::CannotVerify => 3,
     };
-    Ok((luxpath_report::text(&scene, &evaluation), code))
+    let report =
+        if json { luxpath_report::json(&scene, &evaluation)? } else { luxpath_report::text(&scene, &evaluation) };
+    Ok((report, code))
 }
 
 fn photometry(args: &[String]) -> Result<String, String> {

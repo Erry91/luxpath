@@ -1,9 +1,15 @@
 # Status
 
-> **Last updated:** 2026-10-25
+> **Last updated:** 2026-12-31
 
 **Milestone:** M3 done (scene and `luxpath check`); M1–M2 done (photometry readers, engine). **Direction under study:** EN 1838 checks on IFC models
 (docs/research.md §6–7). The IFC inspector (`luxpath inspect-ifc`, an early piece of M7) is done.
+
+## JSON reports (2026-12-31)
+`luxpath check --json` and `luxpath_report::json` expose the same evaluation as the text report.
+[Format 1](json-report.md) covers each calculation plane, findings, the overall verdict, warnings,
+assumptions and the disclaimer. Tests compare all three example scenes with stored reports.
+The examples still exit with 3 until M4. SVG plans and PDF reports remain open in M5 (gap 10).
 
 ## EN 1838:2024 clause map (2026-10-25)
 `docs/standards-parity.md` now cites the 2024 clause of every requirement, from the table of contents of the free

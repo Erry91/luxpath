@@ -1,0 +1,125 @@
+{
+  "assumptions": [
+    "direct light only: no reflections from walls, floor or ceiling",
+    "luminaires are points",
+    "walls block the light (5 straight pieces); furniture, doors and other obstacles do not",
+    "maintenance factor 0.8",
+    "grids every 0.5 m; 5 points across each route's full width; open areas less a 0.5 m border, other areas over their whole outline",
+    "`bulkhead`: 200 lm in emergency mode (rated 250 lm)"
+  ],
+  "disclaimer": "This is a calculation, not a certificate: a competent designer remains responsible for the design.",
+  "edition": "EN 1838:2024",
+  "findings": [
+    {
+      "clause": "5.1",
+      "element": "R1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.escape-route-full-width",
+      "title": "minimum illuminance over the route's full width",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "5.1",
+      "element": "R1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.escape-route-uniformity",
+      "title": "uniformity along the route (max/min)",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "5.2",
+      "element": "A1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.open-area",
+      "title": "minimum illuminance less the border, and uniformity",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "4.2",
+      "element": "E1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.points-of-emphasis",
+      "title": "illuminance at the point of emphasis",
+      "verdict": "cannot verify"
+    },
+    {
+      "clause": "4.2",
+      "element": "C1",
+      "reason": "its value is not yet verified against the standard's text (gap 4)",
+      "requirement": "en1838.points-of-emphasis",
+      "title": "illuminance at the point of emphasis",
+      "verdict": "cannot verify"
+    }
+  ],
+  "format": 1,
+  "mode": "emergency",
+  "results": [
+    {
+      "horizontal": {
+        "max_lx": 4.07,
+        "max_to_min": 2.1,
+        "mean_lx": 3.39,
+        "min_lx": 1.92,
+        "points": 155,
+        "status": "computed"
+      },
+      "id": "R1",
+      "kind": "route",
+      "name": "Aisle to exit B"
+    },
+    {
+      "horizontal": {
+        "max_lx": 4.15,
+        "max_to_min": 2.3,
+        "mean_lx": 3.37,
+        "min_lx": 1.84,
+        "points": 504,
+        "status": "computed"
+      },
+      "id": "A1",
+      "kind": "area",
+      "name": "Open office",
+      "subtype": "open"
+    },
+    {
+      "horizontal": {
+        "max_lx": 1.92,
+        "max_to_min": 1.0,
+        "mean_lx": 1.92,
+        "min_lx": 1.92,
+        "points": 1,
+        "status": "computed"
+      },
+      "id": "E1",
+      "kind": "point",
+      "name": "Exit B",
+      "subtype": "exit"
+    },
+    {
+      "horizontal": {
+        "max_lx": 1.83,
+        "max_to_min": 1.0,
+        "mean_lx": 1.83,
+        "min_lx": 1.83,
+        "points": 1,
+        "status": "computed"
+      },
+      "id": "C1",
+      "kind": "point",
+      "name": "Manual call point",
+      "subtype": "call-point",
+      "vertical": {
+        "max_lx": 3.07,
+        "max_to_min": 1.0,
+        "mean_lx": 3.07,
+        "min_lx": 3.07,
+        "points": 1,
+        "status": "computed"
+      }
+    }
+  ],
+  "scene": "Example: open-plan office",
+  "verdict": "cannot verify",
+  "verdict_reason": "no EN 1838:2024 requirement is checked yet: 5 findings cannot be verified (milestone M4, gap 4); the values above are calculations only",
+  "warnings": []
+}

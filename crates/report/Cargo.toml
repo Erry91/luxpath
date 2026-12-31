@@ -11,6 +11,8 @@ publish.workspace = true
 [dependencies]
 luxpath-scene.workspace = true
 luxpath-rules.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true
